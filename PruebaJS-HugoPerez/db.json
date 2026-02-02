@@ -1,0 +1,51 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@test.com",
+      "password": "123",
+      "role": "admin",
+      "name": "Admin"
+    },
+    {
+      "id": "2",
+      "email": "user@test.com",
+      "password": "123",
+      "role": "user",
+      "name": "Hugo"
+    },
+    {
+      "id": "0261",
+      "name": "Hugo Perez",
+      "email": "prueba@test.com",
+      "password": "123456",
+      "role": "user"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "b022",
+      "title": "Estudiar Python",
+      "userId": "2",
+      "status": "pending"
+    },
+    {
+      "id": "ab4c",
+      "title": "Comprar lechona",
+      "userId": "2",
+      "status": "pending"
+    },
+    {
+      "id": "f7fa",
+      "title": "Vender chatarra",
+      "userId": "0261",
+      "status": "pending"
+    },
+    {
+      "id": "9d5c",
+      "title": "Comprar buñuelos",
+      "userId": "0261",
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrudTask Pro</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<!-- Body section where all the content will be appear  -->
+<body>
+    <section id="auth-container"> <!-- In this section the user view the fields to enter on the application  -->
+        <div id="login-section">
+            <form id="login-form">
+                <h1>CrudTask - Login</h1>
+                <h5>Usuario: </h5>
+                <input type="email" id="login-email" required placeholder="user@email.com">
+                <h5>Contraseña: </h5>
+                <input type="password" id="login-password" required placeholder="*******">
+                <button type="submit">Entrar</button>
+                <p>¿No tienes cuenta? <a href="#" onclick="showView('register-section')">Regístrate</a></p>
+            </form>
+        </div>
+        <!-- In this part the customer can sign up to the app  -->
+        <div id="register-section" style="display: none;">
+            <form id="register-form">
+                <h1>Registro</h1>
+                <h5>Ingresa tu nombre: </h5>
+                <input type="text" id="register-name" required placeholder="Nombre Completo">
+                <h5>Ingresa tu email: </h5>
+                <input type="email" id="register-email" required placeholder="Email">
+                <h5>Ingresa una contraseña: </h5>
+                <input type="password" id="register-password" required placeholder="Contraseña">
+                <button type="submit">Crear Cuenta</button>
+                <p>¿Ya tienes cuenta? <a href="#" onclick="showView('login-section')">Inicia sesión</a></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- this is the user dashboard where can view all their tasks and information  -->
+    <section id="user-dashboard" style="display: none;">
+        <nav class="dashboard-nav">
+            <div class="nav-brand">CrudTask - User</div>
+            <div class="nav-links">
+                <button onclick="showUserTasksView()">Mis Tareas</button>
+                <button onclick="loadUserProfile()">Mi Perfil</button>
+                <button onclick="logout()" class="btn-logout">Salir</button>
+            </div>
+        </nav>
+
+        <!-- In this menu the user can add newtaks to their list  -->
+        <main class="container">
+            <div id="user-tasks-view">
+                <div class="task-form">
+                    <h3>Nueva Tarea</h3>
+                    <input type="text" id="task-title" placeholder="¿Qué hay que hacer?">
+                    <h5>Prioridad:
+                        <select id="task-priority">
+                            <option value="Low">Baja</option>
+                            <option value="Medium" selected>Media</option>
+                            <option value="High">Alta</option>
+                        </select>
+                    </h5>
+                    <h5> Categoria: 
+                        <select id="task-category">
+                            <option value="Work">Trabajo</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Study">Estudio</option>
+                        </select>
+                    </h5>
+                    <button onclick="createTask()">Agregar</button>
+                </div>
+                <div id="user-tasks-list"></div>
+            </div>
+
+            <!-- In this view the user could view the profile information  -->
+            <div id="user-profile-view" style="display: none;">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="avatar">👤</div>
+                        <h2 id="prof-name">Cargando...</h2>
+                    </div>
+                    <div class="profile-body">
+                        <p><strong>ID de Usuario:</strong> <span id="prof-id" class="badge-id"></span></p>
+                        <p><strong>Correo Electrónico:</strong> <span id="prof-email"></span></p>
+                        <p><strong>Rol del Sistema:</strong> <span id="prof-role"></span></p>
+                    </div>
+                    <hr>
+                    <div id="profile-stats" class="stats-container">
+                    </div>
+                    <button class="btn-secondary" onclick="showUserTasksView()">
+                        ← Volver a mis tareas
+                    </button>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- This is the part reserved for the admin where can view all the task, registered users and completed, pending and total tasks  -->
+    <section id="admin-dashboard" style="display: none;">
+        <nav class="dashboard-nav">
+            <div class="nav-brand">CrudTask - Admin Panel</div>
+            <div class="nav-links">
+                <button onclick="logout()" class="btn-logout">Salir</button>
+            </div>
+        </nav>
+        <main class="container">
+            <div class="metrics-container">
+                <div class="card">Total Tareas: <span id="metric-total">0</span></div>
+                <div class="card">Pendientes: <span id="metric-pending">0</span></div>
+                <div class="card">Completadas: <span id="metric-completed">0</span></div>
+                <div class="card">Usuarios Activos: <span id="metric-users">0</span></div>
+            </div>
+            <div id="admin-users-section">
+                <h3>Usuarios Registrados</h3>
+                <div id="admin-users-list" class="users-grid"></div>
+            </div>
+            <div id="admin-tasks-section">
+                <h3>Gestión Global de Tareas</h3>
+                <div id="admin-tasks-list"></div>
+            </div>
+        </main>
+    </section>
+
+    <script src="./app.js"></script>
+</body>
+</html>
